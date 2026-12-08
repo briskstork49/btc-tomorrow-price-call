@@ -12,5 +12,12 @@ if (line.includes("\n")) {
   throw new Error("Entry must be a single line");
 }
 
+// This competition caps the entry at 400 characters; enforce that gate here.
+if (line.length < 1 || line.length > 400) {
+  throw new Error(
+    `Entry must be 1-400 characters for this competition, got ${line.length}`,
+  );
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line);
